@@ -1,0 +1,52 @@
+# C++ Ultimate Boilerplate Static Analysis Configuration
+
+# Enable checks gradually
+Checks: >
+  -*,
+  bugprone-*,
+  modernize-use-nullptr,
+  modernize-use-override,
+  modernize-use-using,
+  modernize-use-default-member-init,
+  performance-unnecessary-copy-initialization,
+  performance-move-const-arg,
+  readability-container-size-empty,
+  readability-redundant-string-cstr,
+  readability-static-accessed-through-instance
+
+# Disable specific checks that might be too strict initially
+# Add more checks as the codebase matures
+WarningsAsErrors: ""
+
+# Header filter - check only project headers
+HeaderFilterRegex: '.*/(include|source)/.*\.(h|hpp)$'
+
+# Suppress diagnostics from non-user code
+SystemHeaders: false
+
+# Check options
+CheckOptions:
+  - key: modernize-use-nullptr.NullMacros
+    value: "NULL"
+  - key: readability-identifier-naming.NamespaceCase
+    value: lower_case
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.FunctionCase
+    value: lower_case
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
+  - key: readability-identifier-naming.ConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.EnumCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.MemberCase
+    value: lower_case
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: "_"
+  - key: readability-identifier-naming.ProtectedMemberSuffix
+    value: "_"
